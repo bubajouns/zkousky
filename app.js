@@ -34,12 +34,13 @@ function karticky(box, sada){
   }
   kresli();
 }
-function test(box, sada){
+function test(box, sada, zasoba){
   const q = zamichej(sada); let i=0, body=0; const chyby=[];
   function kresli(){
     if(i>=q.length){
-      box.innerHTML = `<div class="karta"><h3>Výsledek: ${body} / ${q.length} (${Math.round(100*body/q.length)} %)</h3>`+chyby.map(c=>`<p>${c[0]}<br><span class="slaby">Správně: ${c[1]}</span></p>`).join('')+'</div><button id="znovu">Zkusit znovu</button>';
-      box.querySelector('#znovu').onclick=()=>test(box,sada); return;
+      box.innerHTML = `<div class="karta"><h3>Výsledek: ${body} / ${q.length} (${Math.round(100*body/q.length)} %)</h3>`+chyby.map(c=>`<p>${c[0]}<br><span class="slaby">Správně: ${c[1]}</span></p>`).join('')+'</div><div class="radek"><button id="znovu">Zopakovat stejný</button><button id="novy">Nový test</button></div>';
+      box.querySelector('#znovu').onclick=()=>test(box,sada,zasoba);
+      box.querySelector('#novy').onclick=()=>volbaTestu(box,zasoba); return;
     }
     const [otazka, spravna, ...spatne] = q[i];
     box.innerHTML = `<p class="slaby">Otázka ${i+1} z ${q.length}</p><div class="karta"><p><b>${otazka}</b></p><div id="v"></div></div>`;
@@ -56,6 +57,10 @@ function test(box, sada){
   kresli();
 }
 
+function volbaTestu(box, sada){
+  box.innerHTML = `<p>V zásobě je ${sada.length} otázek, každý test se vybere náhodně. Kolik jich chcete?</p><div class="radek">${[5,10,20,40].filter(n=>n<sada.length).map(n=>`<button data-n="${n}">${n}</button>`).join('')}<button data-n="${sada.length}">Všech ${sada.length}</button></div>`;
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>test(box,zamichej(sada).slice(0,+b.dataset.n),sada));
+}
 function route(){
   const [p='gyn', co, zalozka='text'] = location.hash.slice(1).split('/');
   nav.innerHTML = [['gyn','Gynekologie a porodnictví'],['oft','Oftalmologie']].map(([id,n])=>`<a class="btn ${(p==='oft')===(id==='oft')?'aktivni':''}" href="#${id}">${n}</a>`).join('');
@@ -64,9 +69,7 @@ function route(){
   const hotove = [...OTAZKY].sort((a,b)=>a.n-b.n);
   if(co==='test'){
     el('<a href="#gyn">← Seznam otázek</a><h1>Celkový test</h1><div id="box"></div>');
-    const vse = hotove.flatMap(o=>o.test), box=document.getElementById('box');
-    box.innerHTML = `<p>Z otázek ${hotove.map(o=>o.n).join(', ')}. Kolik položek?</p><div class="radek">${[10,25].filter(n=>n<vse.length).map(n=>`<button data-n="${n}">${n}</button>`).join('')}<button data-n="${vse.length}">Všech ${vse.length}</button></div>`;
-    box.querySelectorAll('button').forEach(b=>b.onclick=()=>test(box,zamichej(vse).slice(0,+b.dataset.n)));
+    volbaTestu(document.getElementById('box'), hotove.flatMap(o=>o.test));
     return;
   }
   if(co==='karticky'){
@@ -82,9 +85,9 @@ function route(){
   el(`<a href="#gyn">← Seznam otázek</a><h1>Otázka ${o.n}</h1><p class="slaby">${NAZVY[o.n-1]}</p><div class="radek">${zal.map(([z,t])=>`<a class="btn ${z===zalozka?'aktivni':''}" href="#gyn/${o.n}/${z}">${t}</a>`).join('')}</div><div id="box"></div><div class="radek" style="margin-top:30px">${sousedi}</div>`);
   const box=document.getElementById('box');
   if(zalozka==='karticky') karticky(box,o.karticky);
-  else if(zalozka==='test') test(box,o.test);
+  else if(zalozka==='test') volbaTestu(box,o.test);
   else if(zalozka==='shrnuti') box.innerHTML = '<p class="slaby">Shrnutí vytvořila AI z výpisků. Ověřte si ho.</p>'+format(o.shrnuti);
-  else box.innerHTML = '<p class="slaby">✎ červeně = ručně dopsané poznámky · ⚠️ = upozornění od AI</p>'+format(o.text);
+  else box.innerHTML = '<p class="slaby">✎ šedomodře = ručně dopsané poznámky · ⚠️ = upozornění od AI</p>'+format(o.text);
 }
 window.addEventListener('hashchange', route);
 route();

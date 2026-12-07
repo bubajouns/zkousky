@@ -13,15 +13,14 @@ button,.btn{background:var(--karta);color:var(--text);border:1px solid var(--okr
 .cislo{font-weight:700;color:var(--akcent);min-width:1.6em}
 .vypnuto{opacity:.4;display:flex;gap:14px;padding:6px 15px}
 .karta{background:var(--karta);border:1px solid var(--okraj);border-radius:12px;padding:20px;margin:14px 0}
-h2{color:#e7a6ff;border-bottom:1px solid #5b3a68;padding-bottom:6px;font-size:1.3rem;margin-top:32px}
-h3{color:#5fe0b8;font-size:1.08rem;margin:20px 0 6px}
+h2{color:var(--text);border-bottom:1px solid var(--okraj);padding-bottom:6px;font-size:1.3rem;margin-top:32px}
+h3{color:var(--akcent);font-size:1.08rem;margin:20px 0 6px}
 .r{position:relative;padding-left:16px;margin:5px 0}
 .r::before{content:"•";position:absolute;left:0;color:var(--slaby)}
 .u1{margin-left:22px}.u2{margin-left:44px}
 strong{color:#fff}
-mark{border-radius:4px;padding:0 3px;color:var(--text)}
-.p{background:#6b2a4c}.y{background:#5c4b12}.t{background:#12533f}.c{background:#7a2e27}.b{background:#24427a}.g{background:#2c5424}
-.pozn{color:#ff8a80;font-style:italic;font-family:"Segoe Print","Bradley Hand",cursive;font-size:.93em}
+mark{background:none;color:inherit;font-weight:600}
+.pozn{color:#a9b8d4;font-size:.95em}
 .pozor{border-left:4px solid #ffb74d;background:#2b2314;border-radius:6px;padding:8px 12px;margin:10px 0}
 .velka{min-height:200px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:1.15rem;cursor:pointer;width:100%}
 .volba{display:block;width:100%;text-align:left;margin:8px 0}
