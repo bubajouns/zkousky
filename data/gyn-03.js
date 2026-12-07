@@ -29,6 +29,7 @@ mechanismus porodu hlavičky ve II. době porodní má pět etap:
 {p:histopatologie: **nejčastěji epiteliální zhoubné nádory**}
   95 % epiteliální – {t:**dlaždicobuněčný ca**} – asociovaný s HPV
   5 % žlázové – {t:**adenokarcinom**}
+!! Poměr si ověřte: běžně se udává asi 70–80 % dlaždicobuněčných karcinomů a 20–25 % adenokarcinomů.
   * mezenchymové – leiomyosarkom, ESS [[endometriální stromální sarkom]]
   * smíšené – karcinosarkom
 {p:etio: **výlučně na základě infekce HPV**} (HR-HPV {c:**16, 18**}, 33, 45)

@@ -26,3 +26,10 @@ mark{background:none;color:inherit;font-weight:600}
 .volba{display:block;width:100%;text-align:left;margin:8px 0}
 .ok{background:#1f5c35;border-color:#3fbf6f}.spatne{background:#6b2525;border-color:#ff6b6b}
 .slaby{color:var(--slaby)}
+/* jednotné zvýraznění: klíčová slova jednou barvou */
+strong,mark,mark strong{color:#ffd58a;font-weight:600;background:none}
+.pozn{display:block;margin:6px 0 10px;padding:8px 12px;border-left:3px solid #7fd1c1;background:#14232a;border-radius:0 8px 8px 0;color:#d5eee9;font-size:.95rem}
+.pozn::before{content:"✎ Moje poznámka";display:block;color:#7fd1c1;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.pozn strong{color:inherit}
+.vysvetleni{margin-top:14px;padding:12px 14px;border:1px solid var(--okraj);border-left:3px solid var(--akcent);border-radius:8px;background:#141a26}
+.dalsi{margin-top:6px}

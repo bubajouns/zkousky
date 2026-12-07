@@ -5,7 +5,7 @@ function format(zdroj){
   const f = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;')
     .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
     .replace(/\{([pytcbg]):([^}]+)\}/g,'<mark class="$1">$2</mark>')
-    .replace(/\[\[(.+?)\]\]/g,'<span class="pozn">✎ $1</span>');
+    .replace(/\[\[(.+?)\]\]/g,'<span class="pozn">$1</span>');
   return zdroj.trim().split('\n').map(r => {
     const t = r.trim();
     if (!t) return '';
@@ -38,7 +38,7 @@ function test(box, sada, zasoba){
   const q = zamichej(sada); let i=0, body=0; const chyby=[];
   function kresli(){
     if(i>=q.length){
-      box.innerHTML = `<div class="karta"><h3>Výsledek: ${body} / ${q.length} (${Math.round(100*body/q.length)} %)</h3>`+chyby.map(c=>`<p>${c[0]}<br><span class="slaby">Správně: ${c[1]}</span></p>`).join('')+'</div><div class="radek"><button id="znovu">Zopakovat stejný</button><button id="novy">Nový test</button></div>';
+      box.innerHTML = `<div class="karta"><h3>Výsledek: ${body} / ${q.length} (${Math.round(100*body/q.length)} %)</h3>`+chyby.map(c=>`<p>${c[0]}<br><span class="slaby">Správně: ${c[1]}<br>${VYSVETLENI[c[0]]||''}</span></p>`).join('')+'</div><div class="radek"><button id="znovu">Zopakovat stejný</button><button id="novy">Nový test</button></div>';
       box.querySelector('#znovu').onclick=()=>test(box,sada,zasoba);
       box.querySelector('#novy').onclick=()=>volbaTestu(box,zasoba); return;
     }
@@ -49,7 +49,9 @@ function test(box, sada, zasoba){
       b.onclick=()=>{
         box.querySelectorAll('.volba').forEach(x=>{x.disabled=true; if(x.textContent===spravna) x.classList.add('ok');});
         if(o===spravna) body++; else {b.classList.add('spatne'); chyby.push(q[i]);}
-        const d=document.createElement('button'); d.textContent='Další →'; d.onclick=()=>{i++;kresli();}; box.appendChild(d);
+        const v=document.createElement('div'); v.className='vysvetleni';
+        v.innerHTML=`<b>${o===spravna?'✓ Správně':'✗ Špatně. Správná odpověď: '+spravna}</b><br>`; v.append(VYSVETLENI[otazka]||''); box.querySelector('.karta').appendChild(v);
+        const d=document.createElement('button'); d.className='dalsi'; d.textContent='Další →'; d.onclick=()=>{i++;kresli();}; box.appendChild(d);
       };
       box.querySelector('#v').appendChild(b);
     });
@@ -87,7 +89,7 @@ function route(){
   if(zalozka==='karticky') karticky(box,o.karticky);
   else if(zalozka==='test') volbaTestu(box,o.test);
   else if(zalozka==='shrnuti') box.innerHTML = '<p class="slaby">Shrnutí vytvořila AI z výpisků. Ověřte si ho.</p>'+format(o.shrnuti);
-  else box.innerHTML = '<p class="slaby">✎ šedomodře = ručně dopsané poznámky · ⚠️ = upozornění od AI</p>'+format(o.text);
+  else box.innerHTML = '<p class="slaby">Žlutě = klíčová slova · rámeček = moje ručně dopsané poznámky · ⚠️ = upozornění od AI</p>'+format(o.text);
 }
 window.addEventListener('hashchange', route);
 route();
