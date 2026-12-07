@@ -3,23 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zkoušky</title>
+  <title>Učení na zkoušky</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 60px auto; padding: 0 20px; text-align: center; }
-    button { font-size: 1rem; padding: 12px 24px; cursor: pointer; }
+    :root { color-scheme: dark; --bg:#0f1117; --karta:#181b24; --okraj:#2a2f3d; --text:#e6e8ee; --slaby:#9aa1b2; --akcent:#8ab4ff; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,sans-serif; line-height:1.6; }
+    header { position:sticky; top:0; background:var(--karta); border-bottom:1px solid var(--okraj); padding:12px 16px; }
+    nav { display:flex; flex-wrap:wrap; gap:8px; max-width:800px; margin:0 auto; }
+    nav button { background:transparent; color:var(--slaby); border:1px solid var(--okraj); border-radius:999px; padding:8px 16px; font:inherit; cursor:pointer; }
+    nav button[aria-pressed="true"] { background:var(--akcent); border-color:var(--akcent); color:#0f1117; font-weight:600; }
+    main { max-width:800px; margin:0 auto; padding:24px 16px; }
+    .karta { background:var(--karta); border:1px solid var(--okraj); border-radius:12px; padding:20px; }
+    .karta p { color:var(--slaby); margin-bottom:0; }
+    h1 { font-size:1.6rem; }
+    h2 { font-size:1.1rem; margin-top:0; }
   </style>
 </head>
 <body>
-  <h1>Funguje to!</h1>
-  <p>Tohle je moje první zkušební stránka na GitHub Pages.</p>
-  <button type="button" id="tlacitko">Klikni na mě</button>
-  <p id="pocet">Zatím žádné kliknutí.</p>
+  <header>
+    <nav aria-label="Předměty">
+      <button type="button" data-predmet="gyn">Gynekologie a porodnictví</button>
+      <button type="button" data-predmet="oft">Oftalmologie</button>
+    </nav>
+  </header>
+  <main>
+    <section id="gyn">
+      <h1>Gynekologie a porodnictví</h1>
+      <div class="karta">
+        <h2>Otázky</h2>
+        <p>Zatím tu nic není. Brzy přibudou první témata.</p>
+      </div>
+    </section>
+    <section id="oft" hidden>
+      <h1>Oftalmologie</h1>
+      <div class="karta">
+        <h2>Otázky</h2>
+        <p>Zatím tu nic není. Brzy přibudou první témata.</p>
+      </div>
+    </section>
+  </main>
   <script>
-    let n = 0;
-    document.getElementById('tlacitko').addEventListener('click', () => {
-      n++;
-      document.getElementById('pocet').textContent = 'Počet kliknutí: ' + n;
-    });
+    const tlacitka = document.querySelectorAll('nav button');
+    function zobraz(id) {
+      if (id !== 'oft') id = 'gyn';
+      document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== id);
+      tlacitka.forEach(b => b.setAttribute('aria-pressed', b.dataset.predmet === id));
+      history.replaceState(null, '', '#' + id);
+    }
+    tlacitka.forEach(b => b.addEventListener('click', () => zobraz(b.dataset.predmet)));
+    window.addEventListener('hashchange', () => zobraz(location.hash.slice(1)));
+    zobraz(location.hash.slice(1));
   </script>
 </body>
 </html>
