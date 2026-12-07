@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zkoušky</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 60px auto; padding: 0 20px; text-align: center; }
+    button { font-size: 1rem; padding: 12px 24px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Funguje to!</h1>
+  <p>Tohle je moje první zkušební stránka na GitHub Pages.</p>
+  <button type="button" id="tlacitko">Klikni na mě</button>
+  <p id="pocet">Zatím žádné kliknutí.</p>
+  <script>
+    let n = 0;
+    document.getElementById('tlacitko').addEventListener('click', () => {
+      n++;
+      document.getElementById('pocet').textContent = 'Počet kliknutí: ' + n;
+    });
+  </script>
+</body>
+</html>
