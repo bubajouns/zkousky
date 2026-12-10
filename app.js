@@ -11,6 +11,9 @@ function format(zdroj){
     if (!t) return '';
     if (t.startsWith('## ')) return `<h2>${f(t.slice(3))}</h2>`;
     if (t.startsWith('### ')) return `<h3>${f(t.slice(4))}</h3>`;
+    if (t.startsWith('%% ')) return `<details class="puv"><summary>${f(t.slice(3))}</summary>`;
+    if (t === '%%/') return '</details>';
+    if (t.startsWith('>> ')) return `<div class="puvodni"><span class="stitek">📌 z původních výpisků</span>${f(t.slice(3))}</div>`;
     if (t.startsWith('!! ')) return `<div class="pozor">⚠️ ${f(t.slice(3))}</div>`;
     const u = Math.min(2, Math.floor((r.length - r.trimStart().length)/2));
     return `<div class="r u${u}">${f(t.replace(/^- /, ''))}</div>`;
@@ -63,7 +66,7 @@ function volbaTestu(box, sada){
   box.innerHTML = `<p>V zásobě je ${sada.length} otázek, každý test se vybere náhodně. Kolik jich chcete?</p><div class="radek">${[5,10,20,40].filter(n=>n<sada.length).map(n=>`<button data-n="${n}">${n}</button>`).join('')}<button data-n="${sada.length}">Všech ${sada.length}</button></div>`;
   box.querySelectorAll('button').forEach(b=>b.onclick=()=>test(box,zamichej(sada).slice(0,+b.dataset.n),sada));
 }
-const LEGENDA = '<p class="slaby">Žlutě = klíčová slova · rámeček = moje ručně dopsané poznámky · ⚠️ = upozornění od AI</p>';
+const LEGENDA = '<p class="slaby">Žlutě = klíčová slova · rámeček = moje ručně dopsané poznámky · ⚠️ = upozornění od AI · 📌 modře = z původních výpisků</p>';
 const ZALOZKY = [['text','Výpisky'],['shrnuti','Shrnutí (AI)'],['karticky','Kartičky'],['test','Test']];
 const SKUPINY = [['h','Hlavní otázky'],['v','Vedlejší otázky'],['u','Úvod: anatomie a vyšetření']];
 

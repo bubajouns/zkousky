@@ -33,3 +33,8 @@ strong,mark,mark strong{color:#ffd58a;font-weight:600;background:none}
 .pozn strong{color:inherit}
 .vysvetleni{margin-top:14px;padding:12px 14px;border:1px solid var(--okraj);border-left:3px solid var(--akcent);border-radius:8px;background:#141a26}
 .dalsi{margin-top:6px}
+
+.puvodni{border-left:4px solid #7aa7d9;background:#16202e;border-radius:6px;padding:8px 12px;margin:10px 0}
+.puvodni .stitek{display:block;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:#7aa7d9;margin-bottom:3px}
+details.puv{border:1px dashed #3a4a63;border-radius:8px;padding:6px 12px;margin:14px 0}
+details.puv summary{cursor:pointer;color:#7aa7d9}
